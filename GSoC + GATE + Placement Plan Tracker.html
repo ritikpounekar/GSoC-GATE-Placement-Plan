@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSoC + GATE + Placement Plan Tracker</title>
+<meta name="claude:search" content="A day-by-day study and goal tracker in Hinglish for 20 Dec 2026 to 29 Apr 2027: end-semester exams, Git/GitHub and Java basics, GATE 2027 revision, Google Summer of Code 2027 steps with links, English and fitness habits. Missed tasks roll into a backlog, with Light and Day-off modes. Looks like a mobile to-do planner with tabs for Today, Milestones, Plan and Links.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2033;--mute:#6a7390;--line:#e3e6f0;--acc:#3b5bdb;--acc2:#e8edff;--ok:#2b9348;--warn:#d9480f;--warn2:#fff0e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c30;--ink:#e8ebf8;--mute:#9aa3c4;--line:#2a3050;--acc:#7c93ff;--acc2:#22294d;--ok:#51cf66;--warn:#ff9f6b;--warn2:#3a2418}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 80px}
+header h1{font-size:19px;margin:4px 0 2px}header p{margin:0 0 8px;color:var(--mute);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;min-width:92px}
+.chip b{display:block;font-size:17px;color:var(--acc)}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 4px;font-weight:600;font-size:13px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card h2{font-size:15px;margin:0 0 8px}
+.muted{color:var(--mute);font-size:13px}
+.warnbox{background:var(--warn2);border:1px solid var(--warn);color:var(--ink);border-radius:12px;padding:10px;font-size:13px}
+</style>
+<div class="wrap">
+<header>
+<h1>GSoC + GATE + Placement Plan</h1>
+<p>20 Dec 2026 se 29 Apr 2027 tak. Kuch chhoot jaye toh backlog mein jud jaata hai, tension nahi.</p>
+</header>
+<div class="chips" id="chips"></div>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-t="today" aria-selected="true">Aaj</button>
+<button class="tab" role="tab" data-t="ms" aria-selected="false">Milestones</button>
+<button class="tab" role="tab" data-t="plan" aria-selected="false">Plan</button>
+<button class="tab" role="tab" data-t="links" aria-selected="false">Links</button>
+</div>
+<div id="warnstore" class="warnbox" hidden>Is browser mein progress save nahi ho paa raha. Links tab mein Backup se progress copy karke rakhein.</div>
+<main id="main"></main>
+</div>
+
+<style>
+.nav{display:flex;align-items:center;gap:8px}
+.nav .d{flex:1;text-align:center;font-weight:700}
+.nav button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;cursor:pointer}
+.badge{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 9px;font-size:12px;font-weight:600}
+.week{display:flex;gap:6px;margin-top:10px}
+.wd{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 0;text-align:center;font-size:11px;cursor:pointer}
+.wd i{display:block;height:5px;margin:4px 6px 0;border-radius:3px;background:var(--line);overflow:hidden}
+.wd i s{display:block;height:100%;background:var(--ok);text-decoration:none}
+.wd[aria-current=true]{border-color:var(--acc);background:var(--acc2)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0 4px}
+.seg button{flex:1;border:0;background:var(--card);padding:8px 2px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar div{height:100%;background:var(--ok);transition:width .3s}
+.row{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.row:first-of-type{border-top:0}
+.chk{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--mute);background:transparent;cursor:pointer;padding:0;position:relative}
+.chk[aria-checked=true]{background:var(--ok);border-color:var(--ok)}
+.chk[aria-checked=true]::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tx{flex:1;min-width:0}.tt{font-weight:600}.row.done .tt{text-decoration:line-through;color:var(--mute);font-weight:400}
+.meta{font-size:12px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.must{color:var(--warn);font-weight:700}
+.drop{border:0;background:transparent;color:var(--mute);font-size:12px;cursor:pointer;text-decoration:underline;padding:2px}
+.late{color:var(--warn)}
+details summary{cursor:pointer;font-weight:600;font-size:13px;margin-top:6px}
+</style>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var KEY="gsoc-gate-plan-v1",S={done:{},drop:{},mode:{}},canSave=true;
+try{var r=JSON.parse(localStorage.getItem(KEY));if(r)S={done:r.done||{},drop:r.drop||{},mode:r.mode||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false;$("#warnstore").hidden=false}}
+try{localStorage.setItem("t","1");localStorage.removeItem("t")}catch(e){$("#warnstore").hidden=false}
+
+var pad=function(n){return String(n).padStart(2,"0")};
+var fmt=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+var toD=function(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+var addD=function(s,n){var d=toD(s);d.setDate(d.getDate()+n);return fmt(d)};
+var diff=function(a,b){return Math.round((toD(a)-toD(b))/864e5)};
+var TODAY=fmt(new Date()),START="2026-12-20",END="2027-04-29";
+var view=TODAY<START?START:(TODAY>END?END:TODAY);
+var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var lab=function(s){var d=toD(s);return DN[d.getDay()]+", "+d.getDate()+" "+MN[d.getMonth()]};
+
+var U={
+gh:["GitHub signup","https://github.com/signup"],
+gsoc:["GSoC official site","https://summerofcode.withgoogle.com/"],
+tl:["GSoC timeline","https://developers.google.com/open-source/gsoc/timeline"],
+faq:["GSoC FAQ","https://developers.google.com/open-source/gsoc/faq"],
+guide:["GSoC student guide","https://google.github.io/gsocguides/student/"],
+arch:["Past orgs (archive)","https://summerofcode.withgoogle.com/archive"],
+git:["Git download","https://git-scm.com/downloads"],
+progit:["Pro Git book","https://git-scm.com/book/en/v2"],
+skills:["GitHub Skills","https://skills.github.com/"],
+fc:["first-contributions repo","https://github.com/firstcontributions/first-contributions"],
+gfi:["Good first issues","https://goodfirstissue.dev/"],
+ufg:["Up For Grabs","https://up-for-grabs.net/"],
+devjava:["dev.java Learn","https://dev.java/learn/"],
+oracle:["Oracle Java tutorials","https://docs.oracle.com/javase/tutorial/"],
+mvn:["Maven in 5 minutes","https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html"],
+junit:["JUnit 5 guide","https://junit.org/junit5/docs/current/user-guide/"],
+lc:["LeetCode","https://leetcode.com/"],
+gfg:["GeeksforGeeks","https://www.geeksforgeeks.org/"],
+neet:["NeetCode","https://neetcode.io/"],
+gate:["GATE 2027 portal","https://gate2027.iitm.ac.in/"],
+nptel:["NPTEL","https://nptel.ac.in/"],
+bix:["IndiaBix aptitude","https://www.indiabix.com/"],
+bbc:["BBC Learning English","https://www.bbc.co.uk/learningenglish"]
+};
+
+var PH=[
+{id:"p1",from:"2026-12-20",to:"2026-12-28",name:"Phase 1: End sem",goal:"Sirf exams. Bas English aur walk ki habit bani rahe.",hrs:"Padhai full time"},
+{id:"p2",from:"2026-12-29",to:"2027-01-17",name:"Phase 2: Golden time (classes nahi)",goal:"GATE core subjects + Git, Java, DSA ki neev + GSoC ki research.",hrs:"6 se 7 ghante/din"},
+{id:"p3",from:"2027-01-18",to:"2027-02-05",name:"Phase 3: Classes + GATE revision",goal:"GATE revision aur mocks. GSoC ke liye roz sirf 20 min.",hrs:"3 se 4 ghante (classes ke alawa)"},
+{id:"p4",from:"2027-02-06",to:"2027-02-21",name:"Phase 4: GATE exam",goal:"Sirf revision, mocks, neend. Naya topic nahi.",hrs:"Light + revision"},
+{id:"p5",from:"2027-02-22",to:"2027-03-30",name:"Phase 5: GSoC sprint",goal:"Community join, pehla PR, proposal, submit. Deadline 30 Mar 11:30 PM IST.",hrs:"4 se 5 ghante (classes ke baad)"},
+{id:"p6",from:"2027-03-31",to:"2027-04-29",name:"Phase 6: Result + Placement",goal:"GSoC result (29 Apr) ka wait karte hue DSA aur placement prep.",hrs:"3 se 4 ghante"}
+];
+var phaseOf=function(d){for(var i=0;i<PH.length;i++)if(d>=PH[i].from&&d<=PH[i].to)return PH[i];return null};
+
+var TA={1:"DSA: array, stack, queue, linked list, tree",2:"Algorithms: sorting, greedy, DP, graph",3:"Operating Systems",4:"DBMS + SQL",5:"Computer Networks",6:"TOC: automata, grammars"};
+var TB={1:"Discrete Math: logic, sets, graph, combinatorics",2:"Engineering Math: linear algebra, probability, calculus",3:"COA: pipeline, cache, instructions",4:"Digital Logic",5:"Compiler Design",6:"Previous year questions (PYQ)"};
+function gateTopic(d){var w=toD(d).getDay();if(w===0)return null;var mon=addD(d,-((w+6)%7));var wk=Math.round(diff(mon,"2026-12-28")/7);return(wk%2===0?TA:TB)[w]}
+
+function dayTasks(d){
+var ph=phaseOf(d);if(!ph)return[];var w=toD(d).getDay(),T=[];
+function add(k,t,o){o=o||{};T.push({k:k,t:t,m:o.m||0,must:!!o.must,carry:!!o.carry,link:o.link})}
+var topic=gateTopic(d);
+if(ph.id==="p1"){
+add("exam","Exam / agle exam ka subject padho (full focus)",{must:1});
+add("eng","English 20 min: kuch zor se padho + 3 line likho",{m:20,link:"bbc"});
+add("fit","20 min walk ya exercise",{m:20});
+}else if(ph.id==="p2"){
+add("gate",topic?"GATE (3 ghante): "+topic:"Full GATE mock + galtiyon ka analysis (3 ghante)",{m:180,must:1,carry:1,link:"gate"});
+add("code","Java mein DSA: 1 se 2 problem (1 ghanta)",{m:60,must:1,carry:1,link:"lc"});
+add("apt","Aptitude/Verbal: 15 sawal",{m:45,carry:1,link:"bix"});
+add("eng","English 30 min: 10 zor se padho, 10 likho, 10 bolke record karo",{m:30,link:"bbc"});
+add("fit","Fitness 30 min",{m:30});
+add("fr","Friend ko 10 min ek topic samjhao (speaking practice)",{m:10});
+if(w===0)add("catch","Catch-up slot: backlog ke tasks saaf karo (2 ghante)",{m:120});
+}else if(ph.id==="p3"){
+add("gate",topic?"GATE revision (2.5 ghante): "+topic:"Full GATE mock + analysis (3 ghante)",{m:150,must:1,carry:1,link:"gate"});
+add("code","Java + DSA 45 min (1 problem + pichhli revise)",{m:45,must:1,carry:1,link:"lc"});
+add("apt","Aptitude/Verbal: 10 sawal",{m:30,carry:1,link:"bix"});
+add("gs","GSoC 20 min: shortlisted org ka code ya docs padho",{m:20});
+add("eng","English 20 min: padho, likho, bolo",{m:20,link:"bbc"});
+add("fit","Fitness 30 min",{m:30});
+add("fr","Friend ke saath 10 min: ek topic ek doosre ko samjhao",{m:10});
+if(w===0)add("catch","Catch-up slot: backlog saaf karo (2 ghante)",{m:120});
+}else if(ph.id==="p4"){
+add("gate","GATE: sirf revision, formulas, weak topics ya ek mock (naya topic nahi)",{m:150,must:1,link:"gate"});
+add("sleep","7+ ghante neend, exam ka saaman ready",{must:1});
+add("fit","20 min walk",{m:20});
+add("eng","English 10 min: halka padhna",{m:10});
+}else if(ph.id==="p5"){
+add("gs","GSoC deep work (2.5 ghante): milestone ka kaam, issue, PR ya proposal",{m:150,must:1,carry:1,link:"guide"});
+add("code","Java + DSA 1 ghanta",{m:60,must:1,carry:1,link:"lc"});
+add("apt","Aptitude (placement) 30 min",{m:30,carry:1,link:"bix"});
+add("eng","English 30 min: Discord, PR comments aur proposal English mein likho + 10 min bolo",{m:30,link:"bbc"});
+add("fit","Fitness 30 min",{m:30});
+add("fr","Friend ke saath 15 min: ek doosre ka PR ya proposal review karo",{m:15});
+if(w===0)add("catch","Catch-up slot: backlog saaf karo (2 ghante)",{m:120});
+}else{
+add("dsa","DSA 2 ghante (placement): topic wise problems",{m:120,must:1,carry:1,link:"neet"});
+add("apt","Aptitude + reasoning + verbal 45 min",{m:45,carry:1,link:"bix"});
+add("proj","GitHub project ya resume par 1 ghanta kaam",{m:60,must:1,carry:1,link:"gh"});
+add("eng","English 30 min: padho, likho, bolo",{m:30,link:"bbc"});
+add("fit","Fitness 30 min",{m:30});
+add("fr","Friend ke saath mock interview ya explain session (15 min)",{m:15});
+if(w===0)add("catch","Catch-up slot: backlog saaf karo (2 ghante)",{m:120});
+}
+return T}
+
+/* Milestones: [date, category, text, fixedDate, [link keys]] */
+var MS=[
+["2026-12-20","gsoc","GSoC site bookmark karo aur Timeline page ek baar padho (15 min)",0,["gsoc","tl"]],
+["2026-12-20","git","GitHub account banao (professional username rakho)",0,["gh"]],
+["2026-12-28","sem","Last exam khatam. Aaj raat aaram, kal se Phase 2",1,[]],
+["2026-12-29","git","Git install karo, git config (naam, email), pehla repo banao",0,["git","progit"]],
+["2026-12-30","git","init, add, commit, log, branch: ek practice repo mein 5 commits",0,["progit"]],
+["2026-12-31","git","GitHub par push/pull karo (HTTPS token ya SSH setup)",0,["skills"]],
+["2027-01-01","git","Fork + PR practice: first-contributions repo mein apna naam add karke PR bhejo",0,["fc"]],
+["2027-01-02","git","Merge conflict banao aur solve karo, .gitignore aur README likhna seekho",0,["progit"]],
+["2027-01-03","git","GitHub Skills ka Introduction to GitHub course complete karo",0,["skills"]],
+["2027-01-04","gate","GATE city allotment aa gayi hogi, apna centre check karo",1,["gate"]],
+["2027-01-04","java","Java refresh: OOP (class, inheritance, interface, abstract class)",0,["devjava","oracle"]],
+["2027-01-05","java","Collections: ArrayList, HashMap, HashSet, PriorityQueue + Exceptions",0,["devjava"]],
+["2027-01-06","java","Lambda aur Streams ka basic + File I/O",0,["devjava"]],
+["2027-01-07","java","Maven install karo, ek project banao aur build chalao",0,["mvn"]],
+["2027-01-08","java","Mini project shuru: CLI app (todo ya expense tracker), design likho",0,[]],
+["2027-01-10","java","Mini project GitHub par push karo (README + saaf commits)",0,["gh"]],
+["2027-01-11","java","JUnit 5 mein apne project ke 3 se 4 test likho",0,["junit"]],
+["2027-01-12","gsoc","GSoC archive kholo, Java wali orgs dhoondo, 10 ki list banao",0,["arch"]],
+["2027-01-14","gsoc","GSoC student guide padho (30 min)",0,["guide","faq"]],
+["2027-01-15","git","Kisi chhote open-source Java repo ko fork karke build aur run karo (practice)",0,["gfi","ufg"]],
+["2027-01-17","sem","Hafte ka review: Phase 2 ka kya bacha? Kal se classes",1,[]],
+["2027-01-25","gsoc","10 mein se 5 orgs chuno: community active? docs achhe? beginner issues hain?",0,["arch"]],
+["2027-02-01","gsoc","Top 3 se 4 orgs ki contributing guide aur past ideas padho",0,["gfi"]],
+["2027-02-03","gate","Admit card download karke print karo, centre ka rasta aur ID check karo (jaise hi aaye)",1,["gate"]],
+["2027-02-05","gate","Kal se exam: halki revision, jaldi sona",1,[]],
+["2027-02-06","gate","GATE 6 se 21 Feb tak. Apne paper ki date aur shift portal par check karo",1,["gate"]],
+["2027-02-18","gsoc","Aaj accepted orgs ki list aati hai (raat tak): dekho aapki shortlist mein kaun hain",1,["gsoc","tl"]],
+["2027-02-21","gsoc","GATE khatam. Ek din rest, phir kal se GSoC sprint",1,[]],
+["2027-02-22","gsoc","Final 2 se 3 orgs chuno. Unki community (Discord/Slack/mailing list) join karo aur chhota intro likho",0,["gsoc"]],
+["2027-02-23","gsoc","Contributing guide aur ideas list padho, project laptop par build aur run karo",0,["gfi"]],
+["2027-02-25","gsoc","Codebase explore karo: ek feature ka flow follow karke notes banao",0,[]],
+["2027-02-27","gsoc","Ek good first issue chuno aur comment karo ki aap kar rahe ho",0,["gfi","ufg"]],
+["2027-03-03","gsoc","Pehla PR bhejo (bug fix, test ya docs bhi chalega)",0,[]],
+["2027-03-05","gsoc","Review comments ke hisaab se PR update karo, jaldi reply do",0,[]],
+["2027-03-08","gsoc","Doosra PR + mentor ko apna project idea bhejo",0,[]],
+["2027-03-10","gsoc","Proposal draft v1 likho (org ka template, apne shabdon mein)",0,["guide"]],
+["2027-03-12","gsoc","Proposal mein week-wise timeline aur deliverables jodo",0,[]],
+["2027-03-15","gsoc","Aaj contributor applications khulti hain: GSoC site par profile banao",1,["gsoc"]],
+["2027-03-17","gsoc","Draft mentor ko feedback ke liye bhejo",0,[]],
+["2027-03-19","gate","GATE result aaj (19 Mar)",1,["gate"]],
+["2027-03-22","gsoc","Feedback ke baad proposal v2 + teesra PR ya code review",0,[]],
+["2027-03-25","gsoc","Final proposal: spelling, links, timeline check. Friend se review karwao",0,[]],
+["2027-03-27","gsoc","SUBMIT karo. Last-minute ka wait mat karo",0,["gsoc"]],
+["2027-03-30","gsoc","DEADLINE aaj raat 11:30 PM IST (18:00 UTC). Confirmation check karo",1,["gsoc","tl"]],
+["2027-04-29","gsoc","Accepted contributors ka result",1,["gsoc"]]
+];
+var cnt={};MS=MS.map(function(m){cnt[m[0]]=(cnt[m[0]]||0)+1;return{id:"ms:"+m[0]+":"+cnt[m[0]],d:m[0],c:m[1],t:m[2],fixed:m[3],l:m[4]}});
+
+function links(keys){return(keys||[]).map(function(k){return'<a href="'+U[k][1]+'" target="_blank" rel="noopener">'+U[k][0]+'</a>'}).join(" ")}
+function sched(d){var mode=S.mode[d]||"full",L=dayTasks(d);if(mode==="off")return[];if(mode==="light")return L.filter(function(t){return t.must});return L}
+function backlog(ref){
+var out=[];
+for(var i=1;i<=7;i++){var d=addD(ref,-i);if(d<START)break;var mode=S.mode[d]||"full";
+dayTasks(d).forEach(function(t){if(!t.carry)return;var id=d+":"+t.k;if(S.done[id]||S.drop[id])return;if(mode==="light"&&!t.must)return;out.push({id:id,d:d,t:t.t,m:t.m,must:t.must,link:t.link})})}
+MS.forEach(function(m){if(m.fixed||m.d>=ref||S.done[m.id]||S.drop[m.id])return;out.push({id:m.id,d:m.d,t:m.t,m:0,must:false,ms:1,l:m.l})});
+out.sort(function(a,b){return(b.must-a.must)||(a.d<b.d?-1:1)});return out}
+
+var tab="today",msFilter="all";
+function rowHtml(id,t,m,must,done,linkHtml,extra){
+return'<div class="row'+(done?" done":"")+'"><button class="chk" role="checkbox" aria-checked="'+done+'" aria-label="done" data-id="'+id+'"></button><div class="tx"><div class="tt">'+t+'</div><div class="meta">'+(m?"<span>"+m+" min</span>":"")+(must?'<span class="must">must</span>':"")+(linkHtml?"<span>"+linkHtml+"</span>":"")+(extra||"")+'</div></div></div>'}
+
+function renderChips(){
+var fixed=[["2026-12-28","End sem khatam"],["2027-01-18","Classes shuru"],["2027-02-06","GATE shuru"],["2027-02-18","GSoC orgs list"],["2027-03-15","GSoC apply khule"],["2027-03-30","GSoC deadline"],["2027-04-29","GSoC result"]];
+var up=fixed.filter(function(f){return f[0]>=TODAY}).slice(0,4);
+$("#chips").innerHTML=up.length?up.map(function(f){var n=diff(f[0],TODAY);return'<div class="chip"><b>'+(n===0?"Aaj":n+" din")+'</b>'+f[1]+'</div>'}).join(""):'<div class="chip"><b>Done</b>Plan poora hua</div>'}
+
+function renderToday(){
+var ph=phaseOf(view),mode=S.mode[view]||"full",T=sched(view);
+var ms=MS.filter(function(m){return m.d===view});
+var tot=T.length+ms.length,dn=T.filter(function(t){return S.done[view+":"+t.k]}).length+ms.filter(function(m){return S.done[m.id]}).length;
+var pct=tot?Math.round(dn*100/tot):0;
+var h='<div class="card"><div class="nav"><button data-nav="-1" aria-label="pichhla din">&lsaquo;</button><div class="d">'+lab(view)+(view===TODAY?" (aaj)":"")+'</div><button data-nav="1" aria-label="agla din">&rsaquo;</button></div>';
+h+='<div style="text-align:center;margin-top:6px"><span class="badge">'+(ph?ph.name:"")+'</span></div>';
+if(view!==TODAY)h+='<div style="text-align:center;margin-top:6px"><button class="drop" data-nav="today">Aaj par jao</button></div>';
+var mon=addD(view,-((toD(view).getDay()+6)%7));h+='<div class="week">';
+for(var i=0;i<7;i++){var d=addD(mon,i),inR=d>=START&&d<=END,L=inR?sched(d).filter(function(t){return 1}):[],M=MS.filter(function(m){return m.d===d}),n=L.length+M.length,k=L.filter(function(t){return S.done[d+":"+t.k]}).length+M.filter(function(m){return S.done[m.id]}).length;
+h+='<button class="wd" data-day="'+d+'"'+(d===view?' aria-current="true"':"")+(inR?"":" disabled")+'>'+DN[toD(d).getDay()]+'<br>'+toD(d).getDate()+'<i><s style="width:'+(n?Math.round(k*100/n):0)+'%"></s></i></button>'}
+h+='</div><div class="seg" role="group" aria-label="din ka mode"><button data-mode="full" aria-pressed="'+(mode==="full")+'">Poora din</button><button data-mode="light" aria-pressed="'+(mode==="light")+'">Halka (busy)</button><button data-mode="off" aria-pressed="'+(mode==="off")+'">Chhutti/Travel</button></div>';
+h+='<div class="muted">'+(mode==="full"?"Saare tasks.":mode==="light"?"Sirf must wale tasks. Baaki kal backlog mein nahi jaate, bas us din chhoot jaate hain.":"Aaj kuch nahi. Aaj ke study tasks backlog mein jud jaayenge.")+'</div></div>';
+if(!ph){h+='<div class="card">Plan 20 Dec 2026 se 29 Apr 2027 tak hai.</div>';$("#main").innerHTML=h;return}
+h+='<div class="card"><h2>Aaj ka progress: '+dn+"/"+tot+'</h2><div class="bar"><div style="width:'+pct+'%"></div></div><div class="muted">'+ph.goal+" ("+ph.hrs+")</div></div>";
+if(ms.length){h+='<div class="card"><h2>Aaj ka khaas kaam</h2>'+ms.map(function(m){return rowHtml(m.id,m.t,0,0,!!S.done[m.id],links(m.l))}).join("")+'</div>'}
+if(mode==="off"){h+='<div class="card">Aaj chhutti hai. Aaram karo, kal se wapas aao.</div>'}
+else if(T.length){h+='<div class="card"><h2>Aaj ke tasks</h2>'+T.map(function(t){var id=view+":"+t.k;return rowHtml(id,t.t,t.m,t.must,!!S.done[id],t.link?links([t.link]):"")}).join("")+'</div>'}
+var B=backlog(view);
+if(B.length){var top=B.slice(0,2),rest=B.slice(2);
+var br=function(b){return rowHtml(b.id,b.t,b.m,b.must,false,b.ms?links(b.l):(b.link?links([b.link]):""),'<span class="late">'+lab(b.d)+'</span><button class="drop" data-drop="'+b.id+'">hata do</button>')};
+h+='<div class="card"><h2>Backlog ('+B.length+')</h2><div class="muted">Roz sirf 2 uthao. Sunday catch-up slot mein baaki saaf karo. 7 din se purane study tasks apne aap hat jaate hain.</div>'+top.map(br).join("");
+if(rest.length)h+='<details><summary>Baaki '+rest.length+' dekho</summary>'+rest.map(br).join("")+'</details>';
+h+='</div>'}
+$("#main").innerHTML=h}
+
+function renderMS(){
+var cats={all:"Sab",gsoc:"GSoC",git:"Git",java:"Java",gate:"GATE"};
+var h='<div class="seg" role="group">'+Object.keys(cats).map(function(k){return'<button data-f="'+k+'" aria-pressed="'+(msFilter===k)+'">'+cats[k]+'</button>'}).join("")+'</div>';
+var L=MS.filter(function(m){return msFilter==="all"||m.c===msFilter||(msFilter==="git"&&m.c==="git")});
+var d=MS.filter(function(m){return S.done[m.id]}).length;
+h+='<div class="card"><h2>Milestones: '+d+"/"+MS.length+' complete</h2><div class="bar"><div style="width:'+Math.round(d*100/MS.length)+'%"></div></div></div>';
+var nextShown=false;
+h+='<div class="card">'+L.map(function(m){var done=!!S.done[m.id],late=!done&&m.d<TODAY&&!m.fixed,nxt=!done&&!nextShown&&m.d>=TODAY;if(nxt)nextShown=true;
+return rowHtml(m.id,m.t,0,0,done,links(m.l),'<span class="'+(late?"late":"")+'">'+lab(m.d)+(late?" (late, backlog mein)":"")+(nxt?" - agla":"")+'</span>')}).join("")+'</div>';
+$("#main").innerHTML=h}
+
+function renderPlan(){
+var h='<div class="card"><h2>Phases</h2>'+PH.map(function(p){var cur=view>=p.from&&view<=p.to;return'<div class="row"><div class="tx"><div class="tt">'+p.name+(cur?' <span class="badge">abhi</span>':"")+'</div><div class="meta"><span>'+lab(p.from)+" se "+lab(p.to)+'</span><span>'+p.hrs+'</span></div><div class="muted">'+p.goal+'</div></div></div>'}).join("")+'</div>';
+h+='<div class="card"><h2>Agar kuch chhoot jaye toh</h2><div class="row"><div class="tx"><div class="tt">Halka mode</div><div class="muted">Busy din par sirf must tasks karo. Baaki ki chinta nahi.</div></div></div><div class="row"><div class="tx"><div class="tt">Chhutti/Travel mode</div><div class="muted">Pura din off. Study tasks backlog mein jud jaate hain.</div></div></div><div class="row"><div class="tx"><div class="tt">Backlog rule</div><div class="muted">Aaj ke tasks ke saath sirf 2 backlog tasks uthao. Zyada mat karo.</div></div></div><div class="row"><div class="tx"><div class="tt">Sunday catch-up</div><div class="muted">Hafte ka ek slot sirf backlog saaf karne ke liye hai.</div></div></div><div class="row"><div class="tx"><div class="tt">Habits (fitness, English)</div><div class="muted">Ye backlog mein nahi jaate. Chhoot gaye toh agle din se phir shuru.</div></div></div></div>';
+h+='<div class="card"><h2>GATE ke topics (hafte ke hisaab se)</h2><div class="muted">Hafta A: Mon DSA, Tue Algorithms, Wed OS, Thu DBMS, Fri CN, Sat TOC. Hafta B: Mon Discrete Math, Tue Engg Math, Wed COA, Thu Digital Logic, Fri Compiler, Sat PYQ. Sunday: full mock + analysis.</div></div>';
+h+='<div class="card"><h2>Friend ke saath</h2><div class="muted">Dono apne apne browser mein ye page kholo, progress alag save hota hai. Roz 10 min ek doosre ko samjhao, PR aur proposal ek doosre ke review karo, aur alag issues uthao taaki dono ke naam mentors ko dikhein.</div></div>';
+$("#main").innerHTML=h}
+
+function renderLinks(){
+var G=[["GSoC",["gsoc","tl","faq","guide","arch"]],["Git aur GitHub",["gh","git","progit","skills","fc","gfi","ufg"]],["Java",["devjava","oracle","mvn","junit"]],["DSA aur Placement",["lc","neet","gfg"]],["GATE",["gate","nptel"]],["Aptitude aur English",["bix","bbc"]]];
+var h=G.map(function(g){return'<div class="card"><h2>'+g[0]+'</h2>'+g[1].map(function(k){return'<div class="row"><div class="tx"><a href="'+U[k][1]+'" target="_blank" rel="noopener">'+U[k][0]+'</a></div></div>'}).join("")+'</div>'}).join("");
+h+='<div class="card"><h2>Backup</h2><div class="muted">Phone aur laptop alag browser hain. Yahan se progress copy karke doosri jagah restore kar sakte ho.</div><div style="display:flex;gap:8px;margin:8px 0"><button class="tab" id="bk">Progress copy karo</button><button class="tab" id="rs">Restore karo</button></div><textarea id="restore" rows="3" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="Restore ke liye yahan backup paste karo"></textarea><div class="muted" id="bkmsg"></div></div>';
+$("#main").innerHTML=h}
+
+function render(){renderChips();({today:renderToday,ms:renderMS,plan:renderPlan,links:renderLinks})[tab]();
+document.querySelectorAll(".tab[data-t]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===tab)})}
+
+document.addEventListener("click",function(e){
+var b=e.target.closest("button,summary");if(!b)return;
+if(b.dataset.t){tab=b.dataset.t;render();window.scrollTo(0,0);return}
+if(b.classList.contains("chk")){var id=b.dataset.id;if(S.done[id])delete S.done[id];else S.done[id]=1;save();var y=window.scrollY;render();window.scrollTo(0,y);return}
+if(b.dataset.drop){S.drop[b.dataset.drop]=1;save();render();return}
+if(b.dataset.nav){if(b.dataset.nav==="today")view=TODAY<START?START:(TODAY>END?END:TODAY);else{var n=addD(view,+b.dataset.nav);if(n>=START&&n<=END)view=n}render();return}
+if(b.dataset.day){view=b.dataset.day;render();return}
+if(b.dataset.mode){if(b.dataset.mode==="full")delete S.mode[view];else S.mode[view]=b.dataset.mode;save();render();return}
+if(b.dataset.f){msFilter=b.dataset.f;render();return}
+if(b.id==="bk"){var s=JSON.stringify(S),ta=$("#restore");ta.value=s;try{navigator.clipboard.writeText(s).then(function(){$("#bkmsg").textContent="Copy ho gaya."},function(){$("#bkmsg").textContent="Upar box mein text hai, manually copy karo."})}catch(x){$("#bkmsg").textContent="Upar box mein text hai, manually copy karo."}return}
+if(b.id==="rs"){try{var r=JSON.parse($("#restore").value);S={done:r.done||{},drop:r.drop||{},mode:r.mode||{}};save();$("#bkmsg").textContent="Restore ho gaya.";renderChips()}catch(x){$("#bkmsg").textContent="Backup text sahi nahi hai."}return}
+});
+render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
